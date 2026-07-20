@@ -1,0 +1,83 @@
+/* Daily AI insight — matches the Dashboard design system (tokens in Dashboard.css). */
+
+.insight-card {
+  margin: 10px 18px 0;
+  background: linear-gradient(180deg, #6366F114, var(--surface2));
+  border: 1px solid #6366F133;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-family: 'DM Sans', sans-serif;
+  animation: insight-in .18s ease;
+}
+@keyframes insight-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.insight-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.insight-spark {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #6366F122;
+  flex-shrink: 0;
+}
+
+.insight-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+
+.insight-actions { display: flex; gap: 4px; }
+
+.insight-refresh, .insight-x {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 12px;
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .12s;
+}
+.insight-refresh:hover:not(:disabled), .insight-x:hover { color: var(--text); background: var(--surface); }
+.insight-refresh:disabled { opacity: .5; cursor: default; }
+
+/* Loading */
+.insight-loading { display: flex; align-items: center; gap: 8px; }
+.insight-loading-text { font-size: 12px; color: var(--text2); }
+.insight-loading .insight-spark { animation: insight-pulse 1s infinite; }
+@keyframes insight-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Error */
+.insight-card-error { display: flex; align-items: center; gap: 10px; border-color: var(--border2); background: var(--surface2); }
+.insight-error-text { flex: 1; font-size: 12px; color: var(--text2); }
+.insight-retry {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.insight-retry:hover { background: #4F52C9; }

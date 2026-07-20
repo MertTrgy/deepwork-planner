@@ -1,0 +1,48 @@
+.dw-sidebar {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+}
+
+.dw-brand {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--color-text);
+  padding: 0 16px 16px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.3px;
+}
+.dw-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; }
+
+.dw-nav { display: flex; flex-direction: column; padding: 12px 0; }
+.dw-nav-item {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  color: var(--color-text-2);
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: all .12s;
+}
+.dw-nav-item:hover  { color: var(--color-text); background: var(--color-surface-2); }
+.dw-nav-item.is-active {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border-left-color: var(--color-primary);
+}
+
+.dw-date-block { padding: 14px 16px; border-top: 1px solid var(--color-border); }
+.dw-date-num { font-family: var(--font-serif); font-size: 32px; color: var(--color-text); line-height: 1; letter-spacing: -1px; }
+.dw-date-label { font-size: 11px; color: var(--color-text-2); margin-top: 3px; }
+
+.dw-sidebar-footer { margin: auto 12px 0; }

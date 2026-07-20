@@ -1,0 +1,35 @@
+.dw-datenav-wrap {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.dw-datenav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dw-datenav--center { justify-content: center; }
+.dw-datenav--center .dw-datenav-title { flex: 1; text-align: center; }
+
+.dw-datenav-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  letter-spacing: -0.3px;
+}
+
+.dw-arrow {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-2);
+  width: 28px; height: 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .12s;
+  flex-shrink: 0;
+}
+.dw-arrow:hover:not(:disabled) { border-color: var(--color-border-strong); color: var(--color-text); }
+.dw-arrow:disabled { opacity: .3; cursor: default; }

@@ -1,0 +1,41 @@
+.ds-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+.ds-card--pad-sm { padding: var(--card-pad-sm); }
+.ds-card--pad-md { padding: var(--card-pad); }
+.ds-card--pad-lg { padding: calc(var(--card-pad) + var(--space-2)); }
+
+.ds-card--interactive {
+  cursor: pointer;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition-fast);
+}
+.ds-card--interactive:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+.ds-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.ds-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.ds-card__hint {
+  font-size: var(--fs-sm);
+  color: var(--color-text-4);
+  font-style: italic;
+}

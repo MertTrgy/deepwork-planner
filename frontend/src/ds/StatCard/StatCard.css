@@ -1,0 +1,35 @@
+.ds-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-sans);
+  min-height: 78px;
+}
+
+.ds-stat__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.ds-stat__value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+}
+
+.ds-stat__sub {
+  font-size: var(--fs-xs);
+  color: var(--color-text-4);
+}
+
+.ds-stat--positive .ds-stat__value { color: var(--color-success); }
+.ds-stat--negative .ds-stat__value { color: var(--color-danger); }

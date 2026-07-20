@@ -9,6 +9,7 @@ from .views import (
     WeeklyReviewViewSet,
     daily_summary, weekly_stats,
 )
+from .ai.views import ai_chat, ai_insight
 
 router = DefaultRouter()
 router.register(r'tasks',    TaskViewSet,            basename='task')
@@ -25,6 +26,9 @@ urlpatterns = [
 
     path('summary/',      daily_summary, name='daily_summary'),
     path('weekly-stats/', weekly_stats,  name='weekly_stats'),
+
+    path('ai/chat/',      ai_chat,       name='ai_chat'),
+    path('ai/insight/',   ai_insight,    name='ai_insight'),
 
     path('', include(router.urls)),
 ]

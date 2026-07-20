@@ -1,13 +1,33 @@
+/* Global reset + base. Design tokens come from the design system (ds/ds.css,
+   dark theme). The legacy deepwork variable names below are kept for the
+   AI-track components (AIAssistant, InsightCard) that still reference them —
+   their values equal the design-system dark theme, so everything stays
+   visually consistent. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0F0F0F;
+  --surface: #1A1A1A;
+  --surface2:#222222;
+  --border:  #2A2A2A;
+  --border2: #333333;
+  --text:    #F0F0F0;
+  --text2:   #888888;
+  --text3:   #444444;
+  --accent:  #6366F1;
+  --green:   #16A34A;
+  --amber:   #D97706;
+  --red:     #EF4444;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+code { font-family: var(--font-mono); }

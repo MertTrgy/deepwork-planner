@@ -1,0 +1,355 @@
+/* =============================================================================
+   Design-System Tokens
+   Reconciles finance-dashboard (light) and deepwork-planner (dark) into one
+   coherent, theme-able palette.
+
+   Model:
+     • PRIMITIVES  — the raw palette. Single source of truth. Never used directly
+                     by components; only referenced by semantic tokens below.
+     • SEMANTIC    — role-based tokens (--color-primary, --color-danger, …).
+                     Light is the default (:root); dark is [data-theme="dark"].
+                     Components ONLY read semantic tokens, so one <Button> works
+                     in both apps.
+
+   Usage:
+     finance-dashboard → default (light). Add nothing, or <html data-theme="light">.
+     deepwork-planner  → <html data-theme="dark">.
+
+   Every value here is drawn from the two apps' existing CSS. Where they
+   disagreed, one value was chosen and the change is noted in
+   "VISUAL CHANGES" at the bottom.
+   ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     PRIMITIVES — brand
+     Indigo is the shared brand. It is deepwork's accent AND already present in
+     finance (data-viz, split badges). Chosen as the single primary for both.
+     --------------------------------------------------------------------------- */
+  --indigo-100: #E5E7FD;
+  --indigo-200: #C7C9F9;
+  --indigo-400: #818CF8;   /* deepwork heatmap tooltip score */
+  --indigo-500: #6366F1;   /* brand / primary */
+  --indigo-600: #4F52C9;   /* primary hover (deepwork) */
+  --indigo-700: #3E40A6;
+
+  /* PRIMITIVES — warm neutrals (light theme "paper" ramp, from finance) */
+  --paper-0:   #FFFFFF;    /* card surface */
+  --paper-50:  #FAFAF8;    /* input / inset surface */
+  --paper-100: #F5F4F0;    /* app background */
+  --paper-200: #ECE9E3;    /* card border           (was also #E8E6E1) */
+  --paper-300: #E2E0DA;    /* input border / divider */
+  --paper-400: #D0CDC8;
+  --ink-900:   #1A1A1A;    /* primary text */
+  --ink-700:   #444444;    /* strong secondary text */
+  --ink-600:   #666666;
+  --ink-500:   #888888;    /* muted text */
+  --ink-400:   #AAAAAA;    /* faint text */
+  --ink-300:   #CCCCCC;    /* disabled / placeholder-ish */
+
+  /* PRIMITIVES — cool neutrals (dark theme "ink" ramp, from deepwork) */
+  --slate-950: #0F0F0F;    /* app background */
+  --slate-900: #141414;
+  --slate-850: #1A1A1A;    /* surface */
+  --slate-800: #222222;    /* surface-2 */
+  --slate-700: #2A2A2A;    /* border */
+  --slate-600: #333333;    /* border-strong */
+  --slate-050: #F0F0F0;    /* primary text (dark) */
+
+  /* PRIMITIVES — status ramps (reconciled; see notes) */
+  --green-500: #22C55E;
+  --green-600: #16A34A;    /* success (unified: fin #15803D → this) */
+  --green-700: #15803D;    /* success text on light tints */
+  --green-bg:  #F0FDF4;
+  --green-border: #BBF7D0;
+
+  --red-500:   #EF4444;    /* danger solid (dark surfaces / deepwork) */
+  --red-600:   #DC2626;    /* danger (unified default) */
+  --red-700:   #B91C1C;    /* danger text on light tints (finance) */
+  --red-bg:    #FEF2F2;
+  --red-border:#FECACA;
+
+  --amber-500: #F59E0B;
+  --amber-600: #D97706;    /* warning (unified: fin #B45309 → this) */
+  --amber-800: #92400E;    /* warning text on light tints */
+  --amber-bg:  #FFFBEB;
+  --amber-border: #FDE68A;
+
+  --blue-600:  #2563EB;    /* info (unified: fin #185FA5/#1D4ED8 → this) */
+  --blue-700:  #1D4ED8;
+  --blue-bg:   #E6F1FB;
+  --blue-border: #BFDBFE;
+
+  /* ---------------------------------------------------------------------------
+     PRIMITIVES — typography (identical across both apps already)
+     --------------------------------------------------------------------------- */
+  --font-sans:  'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;   /* headings / numerals */
+  --font-mono:  ui-monospace, SFMono-Regular, Menlo, 'Courier New', monospace;
+
+  /* Type scale — px-accurate, expressed in rem (finance used rem, dw used px).
+     Comment = px @16 root. Reconciles the two ad-hoc size sets. */
+  --fs-2xs:  0.625rem;  /* 10px — eyebrow labels, badges */
+  --fs-xs:   0.6875rem; /* 11px */
+  --fs-sm:   0.75rem;   /* 12px */
+  --fs-base: 0.8125rem; /* 13px — body-small / table */
+  --fs-md:   0.875rem;  /* 14px — body */
+  --fs-lg:   0.9375rem; /* 15px — inputs / emphasis */
+  --fs-xl:   1.0625rem; /* 17px — card titles */
+  --fs-2xl:  1.25rem;   /* 20px — modal titles */
+  --fs-3xl:  1.5rem;    /* 24px — stat values */
+  --fs-4xl:  2rem;      /* 32px — page headings */
+
+  --fw-light: 300;
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --lh-tight: 1.15;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.6;
+  --tracking-tight: -0.5px;   /* serif display headings */
+  --tracking-wide:  0.06em;   /* uppercase eyebrow labels */
+
+  /* ---------------------------------------------------------------------------
+     PRIMITIVES — spacing (4px base; reconciles finance's rem + deepwork's px)
+     --------------------------------------------------------------------------- */
+  --space-1:  0.25rem;  /* 4  */
+  --space-2:  0.5rem;   /* 8  */
+  --space-3:  0.75rem;  /* 12 */
+  --space-4:  1rem;     /* 16 */
+  --space-5:  1.25rem;  /* 20 */
+  --space-6:  1.5rem;   /* 24 */
+  --space-8:  2rem;     /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+
+  /* Component spacing aliases (the recurring values in both apps) */
+  --card-pad:      var(--space-6);            /* 24px unified card padding */
+  --card-pad-sm:   var(--space-4);            /* 16px compact cards */
+  --control-pad-y: 0.625rem;                  /* 10px — input/button vertical */
+  --control-pad-x: 0.875rem;                  /* 14px */
+
+  /* ---------------------------------------------------------------------------
+     PRIMITIVES — radius (collapses 6/7/8/10/12/14/16/99/999 → one scale)
+     --------------------------------------------------------------------------- */
+  --radius-sm:   6px;    /* small controls, badges (7px → 6px) */
+  --radius-md:   8px;    /* buttons, inputs (default) */
+  --radius-lg:   12px;   /* cards (10px → 12px) */
+  --radius-xl:   14px;   /* large cards / panels */
+  --radius-2xl:  16px;   /* modals */
+  --radius-pill: 999px;  /* pills (fin 99px → 999px) */
+  --radius-full: 50%;    /* dots, avatars */
+
+  /* ---------------------------------------------------------------------------
+     PRIMITIVES — motion & elevation
+     --------------------------------------------------------------------------- */
+  --transition-fast: 0.12s ease;   /* deepwork default */
+  --transition:      0.15s ease;   /* finance default */
+  --transition-slow: 0.3s ease;
+
+  --z-base:     1;
+  --z-sticky:   10;   /* sticky header */
+  --z-panel:    40;   /* floating side panels (AIAssistant) */
+  --z-dropdown: 1000; /* comboboxes / popovers */
+  --z-modal:    1100; /* dialogs (was 100/200 — unified above dropdown) */
+  --z-toast:    1200; /* toasts (was 999 — must sit above modals) */
+
+  /* =========================================================================
+     SEMANTIC TOKENS — LIGHT (default). Maps to finance-dashboard's look,
+     with brand switched to indigo (see VISUAL CHANGES).
+     ========================================================================= */
+  --color-bg:            var(--paper-100);
+  --color-surface:       var(--paper-0);
+  --color-surface-2:     var(--paper-50);
+  --color-surface-inset: var(--paper-50);   /* input backgrounds */
+
+  --color-border:        var(--paper-200);  /* card borders */
+  --color-border-strong: var(--paper-300);  /* input borders / dividers */
+
+  --color-text:    var(--ink-900);
+  --color-text-2:  var(--ink-600);
+  --color-text-3:  var(--ink-500);          /* muted */
+  --color-text-4:  var(--ink-400);          /* faint */
+  --color-text-disabled: var(--ink-300);
+
+  --color-primary:        var(--indigo-500);
+  --color-primary-hover:  var(--indigo-600);
+  --color-on-primary:     #FFFFFF;
+  --color-link:           var(--indigo-500);
+
+  --color-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  --color-focus-border: var(--indigo-500);
+
+  /* status — text/solid + soft tint background + border (light) */
+  --color-success:        var(--green-700);
+  --color-success-solid:  var(--green-600);
+  --color-success-bg:     var(--green-bg);
+  --color-success-border: var(--green-border);
+
+  --color-danger:         var(--red-700);
+  --color-danger-solid:   var(--red-600);
+  --color-danger-bg:      var(--red-bg);
+  --color-danger-border:  var(--red-border);
+
+  --color-warning:        var(--amber-800);
+  --color-warning-solid:  var(--amber-600);
+  --color-warning-bg:     var(--amber-bg);
+  --color-warning-border: var(--amber-border);
+
+  --color-info:           var(--blue-700);
+  --color-info-solid:     var(--blue-600);
+  --color-info-bg:        var(--blue-bg);
+  --color-info-border:    var(--blue-border);
+
+  /* secondary / ghost button (transparent + border darkens on hover) */
+  --color-btn-secondary-border:       var(--color-border-strong);
+  --color-btn-secondary-border-hover: var(--ink-900);
+  --color-btn-secondary-text:         var(--ink-600);
+
+  /* elevation (light: soft shadows) */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --color-overlay: rgba(0, 0, 0, 0.40);   /* modal scrim (unified 0.35/0.4 → 0.4) */
+
+  /* skeleton shimmer (light) */
+  --skeleton-base:  var(--paper-200);
+  --skeleton-sheen: #FAF9F7;
+}
+
+/* ===========================================================================
+   SEMANTIC TOKENS — DARK. Maps to deepwork-planner's look.
+   Only surfaces/text/borders + tints flip; brand, status hues, type, spacing,
+   radius, and z-index are inherited unchanged from :root.
+   =========================================================================== */
+[data-theme="dark"] {
+  --color-bg:            var(--slate-950);
+  --color-surface:       var(--slate-850);
+  --color-surface-2:     var(--slate-800);
+  --color-surface-inset: var(--slate-800);
+
+  --color-border:        var(--slate-700);
+  --color-border-strong: var(--slate-600);
+
+  --color-text:    var(--slate-050);
+  --color-text-2:  var(--ink-500);   /* #888 */
+  --color-text-3:  var(--ink-500);
+  --color-text-4:  var(--ink-700);   /* #444 */
+  --color-text-disabled: var(--ink-700);
+
+  --color-primary:        var(--indigo-500);
+  --color-primary-hover:  var(--indigo-600);
+  --color-on-primary:     #FFFFFF;
+  --color-link:           var(--indigo-400);
+
+  --color-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.30);
+  --color-focus-border: var(--indigo-500);
+
+  /* status — brighter solids + translucent tints on dark surfaces */
+  --color-success:        var(--green-500);
+  --color-success-solid:  var(--green-600);
+  --color-success-bg:     rgba(34, 197, 94, 0.10);
+  --color-success-border: rgba(34, 197, 94, 0.30);
+
+  --color-danger:         var(--red-500);
+  --color-danger-solid:   var(--red-500);
+  --color-danger-bg:      rgba(239, 68, 68, 0.10);
+  --color-danger-border:  rgba(239, 68, 68, 0.30);
+
+  --color-warning:        var(--amber-500);
+  --color-warning-solid:  var(--amber-600);
+  --color-warning-bg:     rgba(245, 158, 11, 0.10);
+  --color-warning-border: rgba(245, 158, 11, 0.30);
+
+  --color-info:           var(--indigo-400);
+  --color-info-solid:     var(--indigo-500);
+  --color-info-bg:        rgba(99, 102, 241, 0.12);
+  --color-info-border:    rgba(99, 102, 241, 0.30);
+
+  --color-btn-secondary-border:       var(--color-border);
+  --color-btn-secondary-border-hover: var(--color-border-strong);
+  --color-btn-secondary-text:         var(--ink-500);
+
+  /* elevation (dark: deeper shadows, matches deepwork panels) */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 16px 44px rgba(0, 0, 0, 0.50);
+  --color-overlay: rgba(0, 0, 0, 0.55);
+
+  --skeleton-base:  var(--slate-850);
+  --skeleton-sheen: var(--slate-800);
+}
+
+/* Optional explicit light selector (parity with dark) */
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+
+/* Shared shimmer keyframes — replaces the ~8 duplicated copies. */
+@keyframes ds-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* =============================================================================
+   VISUAL CHANGES this palette implies
+   (every deviation from the apps' current pixels)
+   =============================================================================
+
+   ── finance-dashboard (light) ────────────────────────────────────────────────
+   1. PRIMARY BUTTONS & LINKS: ink black #1A1A1A → indigo #6366F1 (hover
+      #2D2D2D → #4F52C9). This is the single biggest change: every .add-btn,
+      .auth-btn, .tf-submit(neutral), .eb-btn, .ais-save-btn, .rr-save, primary
+      CTAs become indigo. Text stays #1A1A1A (headings/body unchanged).
+      ↳ If keeping black is preferred, set --color-primary: var(--ink-900) in a
+        finance override; everything else below still applies.
+   2. FOCUS STATE: indigo focus ring (0 0 0 3px rgba(99,102,241,.25)) + indigo
+      border, replacing the black border + faint rgba(26,26,26,.06) ring. Focus
+      is now consistent and more visible.
+   3. SUCCESS GREEN: #15803D → #16A34A (marginally brighter). Green tint bg
+      (#F0FDF4) and border (#BBF7D0) unchanged.
+   4. DANGER RED: text-red #B91C1C is preserved as --color-danger; solid/filled
+      danger (e.g. delete-confirm buttons, .tf-submit.expense) standardizes to
+      #DC2626. Error boxes (#FEF2F2/#FECACA/#B91C1C) unchanged.
+   5. WARNING: the two ambers (#B45309 text, #92400E banner) collapse to
+      #92400E (text) / #D97706 (solid). Amber tint bg/border unchanged.
+   6. INFO/LINK BLUE: the three blues (#185FA5, #1D4ED8, #2563EB) collapse to
+      one — #2563EB (solid) / #1D4ED8 (text). Blue tint bg #E6F1FB unchanged.
+   7. BORDERS: four near-identical warm greys (#F0EDE8, #ECE9E3, #E8E6E1,
+      #E2E0DA) collapse to two tokens — --color-border #ECE9E3 (cards) and
+      --color-border-strong #E2E0DA (inputs). Cards previously bordered #F0EDE8
+      shift ~1 shade darker to #ECE9E3 (barely perceptible).
+   8. RADII: 7px → 6px; card 10px → 12px; pill 99px → 999px (identical render).
+      Modal radius 16px unchanged.
+   9. SPACING: rem values snap to the 4px scale (most already align; e.g.
+      0.625rem/1.125rem stay). Card padding normalizes to 24px
+      (some were 1.25rem 1.5rem = 20/24, now 24 all round).
+  10. Z-INDEX: TransactionForm modal 100 and ReceiptScanner modal 200 → 1100
+      (both consistent, above dropdowns/toasts fixed).
+
+   ── deepwork-planner (dark) ──────────────────────────────────────────────────
+   1. TOKENS UNIFY: the :root block duplicated in Dashboard/Weekly/Monthly is
+      replaced by this single file. --text3 (#444) maps to --color-text-4;
+      --text2 (#888) to --color-text-2/3. No visible change.
+   2. STATUS COLORS: greens/reds/ambers now share the cross-app ramp. Practically
+      identical (green #16A34A, red #EF4444, amber #D97706 preserved as solids);
+      status *tints* become standardized translucent overlays (they were
+      one-off rgba values like #EF444410 — now --color-danger-bg).
+   3. INFO: deepwork had no distinct "info" — it reused --accent (indigo). Info
+      now aliases indigo in dark, so no change, but the token exists for parity.
+   4. LOGIN ERROR BOX: the bespoke #2D1515 / #5A2020 / #FC8181 error becomes the
+      standard danger tint (rgba(239,68,68,.10) bg, .30 border, #EF4444 text).
+      Slightly less saturated, consistent with AIAssistant's error.
+   5. BORDERS/SURFACES: unchanged (#0F0F0F / #1A1A1A / #222 / #2A2A2A / #333).
+   6. RADII: 7px quick-add input → 6px; misc 10px → 12px. Sub-pixel visual shift.
+   7. NEW CAPABILITIES: gains Toast, ErrorBoundary, and a shared AppShell — the
+      triplicated sidebar CSS is deleted in favour of one Layout component.
+
+   ── shared / both ────────────────────────────────────────────────────────────
+   • Fonts unchanged (DM Sans + DM Serif Display) — but the Google Fonts @import
+     moves to ONE global stylesheet instead of ~15 per-file imports.
+   • One shimmer keyframe (ds-shimmer) replaces 8 copies; gradient uses
+     --skeleton-base/--skeleton-sheen so it themes automatically.
+   • Primary hover is now uniform (#4F52C9) in both apps.
+   ============================================================================= */

@@ -194,4 +194,32 @@ class WeeklyReview(models.Model):
 
     def __str__(self):
         return f'{self.user} — week of {self.week_start}'
-# Create your models here.
+
+
+class AIUsage(models.Model):
+    """
+    One row per AI request that reached the model — used to track token spend
+    per user. Written by the ai/chat and ai/insight endpoints.
+    """
+    CHAT    = 'chat'
+    INSIGHT = 'insight'
+    ENDPOINT_CHOICES = [(CHAT, 'Chat'), (INSIGHT, 'Insight')]
+
+    user          = models.ForeignKey(User, on_delete=models.CASCADE, related_name='ai_usage')
+    endpoint      = models.CharField(max_length=16, choices=ENDPOINT_CHOICES)
+    model         = models.CharField(max_length=64, blank=True)
+    input_tokens  = models.IntegerField(default=0)
+    output_tokens = models.IntegerField(default=0)
+    created_at    = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [models.Index(fields=['user', 'created_at'])]
+
+    @property
+    def total_tokens(self):
+        return self.input_tokens + self.output_tokens
+
+    def __str__(self):
+        return f'{self.user} — {self.endpoint} ({self.total_tokens} tok)'
+

@@ -1,0 +1,9 @@
+/* ds.css — the single stylesheet entrypoint for the design system.
+   Importing the barrel (index.js) pulls this in, so consuming apps only need:
+       import '@ds/ui';               // or  import './ds';
+   which loads the fonts + tokens (and each component's CSS is imported by its
+   own module). Tokens are scoped to :root / [data-theme], so this does NOT
+   restyle the host app's existing markup — only ds-* components read them. */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('./tokens.css');

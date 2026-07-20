@@ -89,6 +89,22 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
+    # Throttle rates by scope. Only the AI chat endpoint opts in (see
+    # api/ai/throttles.py); everything else is unthrottled.
+    'DEFAULT_THROTTLE_RATES': {
+        'ai_chat': os.environ.get('AI_CHAT_RATE', '20/min'),
+    },
+}
+
+# Cache — used by the daily AI insight (per user/day) and by DRF throttling.
+# LocMemCache is per-process; for multi-worker production use a shared backend
+# (Redis / Memcached / database cache) so the insight cache and rate limits are
+# consistent across workers.
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'deepwork-ai',
+    },
 }
 
 SIMPLE_JWT = {
@@ -106,7 +122,12 @@ CORS_ALLOWED_ORIGINS   = [o.strip() for o in _cors.split(',') if o.strip()]
 CORS_ALLOW_CREDENTIALS = True
 
 # AI providers (Phase 3)
+# ANTHROPIC_API_KEY drives the coaching agent (api/ai). It is loaded from the
+# environment / a .env file via python-dotenv (see load_dotenv() above). When it
+# is empty the agent falls back to an offline stub provider so the endpoint still
+# works in local dev without credentials.
 AI_PROVIDER       = os.environ.get('AI_PROVIDER', 'gemini')
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
+ANTHROPIC_MODEL   = os.environ.get('ANTHROPIC_MODEL', 'claude-3-5-sonnet-latest')
 GEMINI_API_KEY    = os.environ.get('GEMINI_API_KEY', '')
 OLLAMA_BASE_URL   = os.environ.get('OLLAMA_BASE_URL', 'http://localhost:11434')

@@ -1,0 +1,24 @@
+.score-widget { margin: 0 12px 12px; }
+.score-label {
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text-4);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 5px;
+}
+.score-num { font-family: var(--font-serif); font-size: 28px; line-height: 1; }
+.score-bar { height: 3px; background: var(--color-border-strong); border-radius: 2px; margin: 7px 0 5px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 2px; transition: width .6s ease; }
+.score-sub { font-size: 10px; color: var(--color-text-4); }
+
+/* mini stats row under the score widget */
+.sidebar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0 12px;
+}
+.s-stat { background: var(--color-surface-2); border-radius: var(--radius-md); padding: 8px 6px; text-align: center; }
+.s-stat-val { display: block; font-size: 14px; font-weight: var(--fw-medium); color: var(--color-text); }
+.s-stat-key { display: block; font-size: 9px; color: var(--color-text-4); margin-top: 2px; text-transform: uppercase; letter-spacing: .05em; }

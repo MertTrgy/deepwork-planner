@@ -1,0 +1,68 @@
+.ds-toast-viewport {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ds-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 0.875rem 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  box-shadow: var(--shadow-lg);
+  max-width: 340px;
+  animation: ds-toast-in 0.22s ease;
+}
+@keyframes ds-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ds-toast__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.ds-toast__msg { flex: 1; }
+.ds-toast__close {
+  background: none;
+  border: none;
+  color: currentColor;
+  opacity: 0.5;
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+.ds-toast__close:hover { opacity: 1; }
+
+.ds-toast--success { background: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success-border); }
+.ds-toast--success .ds-toast__icon { background: var(--color-success-solid); }
+
+.ds-toast--error { background: var(--color-danger-bg); color: var(--color-danger); border-color: var(--color-danger-border); }
+.ds-toast--error .ds-toast__icon { background: var(--color-danger-solid); }
+
+.ds-toast--warning { background: var(--color-warning-bg); color: var(--color-warning); border-color: var(--color-warning-border); }
+.ds-toast--warning .ds-toast__icon { background: var(--color-warning-solid); }
+
+.ds-toast--info { background: var(--color-info-bg); color: var(--color-info); border-color: var(--color-info-border); }
+.ds-toast--info .ds-toast__icon { background: var(--color-info-solid); }

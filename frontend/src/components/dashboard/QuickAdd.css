@@ -1,0 +1,10 @@
+.quick-add {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.quick-row { display: flex; gap: 6px; align-items: flex-end; }
+/* keep the two selects flexible and the button compact */
+.quick-row > .ds-field { flex: 1; }
+.quick-row > .ds-btn { flex-shrink: 0; }

@@ -1,0 +1,27 @@
+.timer-wrap { padding: 16px; border-bottom: 1px solid var(--color-border); }
+.timer-label {
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text-4);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+.timer-wrap .ds-seg { margin-bottom: 10px; }
+
+.timer-ring-wrap { position: relative; width: 100px; height: 100px; margin: 0 auto 8px; }
+.timer-ring-wrap svg { display: block; }
+.timer-time {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: 22px; color: var(--color-text);
+  letter-spacing: -0.5px;
+}
+
+.timer-task-name { font-size: 11px; color: var(--color-text-2); text-align: center; margin-bottom: 10px; min-height: 15px; }
+
+.timer-btns { display: flex; gap: 6px; }
+.timer-btns > .ds-btn:first-child { flex: 1; }
+
+.timer-logged { text-align: center; font-size: 10px; color: var(--color-text-4); margin-top: 6px; }

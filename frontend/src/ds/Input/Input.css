@@ -1,0 +1,64 @@
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-family: var(--font-sans);
+}
+.ds-field__label {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-2);
+}
+.ds-field__optional { font-weight: var(--fw-normal); color: var(--color-text-4); }
+.ds-field__msg { font-size: var(--fs-sm); color: var(--color-text-4); }
+.ds-field__msg--error { color: var(--color-danger); }
+
+.ds-control { position: relative; display: flex; align-items: center; }
+.ds-control__icon {
+  position: absolute;
+  left: 10px;
+  display: inline-flex;
+  color: var(--color-text-4);
+  pointer-events: none;
+  font-size: 1rem;
+}
+.ds-control--icon .ds-input { padding-left: 2rem; }
+
+.ds-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.ds-input::placeholder { color: var(--color-text-4); }
+.ds-input:focus {
+  border-color: var(--color-focus-border);
+  box-shadow: var(--color-focus-ring);
+  background: var(--color-surface);
+}
+.ds-input:disabled { opacity: 0.55; cursor: not-allowed; }
+.ds-input--invalid { border-color: var(--color-danger-solid); }
+.ds-input--invalid:focus { box-shadow: 0 0 0 3px var(--color-danger-border); }
+
+/* sizes */
+.ds-control--sm .ds-input,
+.ds-input.ds-textarea.ds-input--sm { font-size: var(--fs-base); padding: 0.375rem 0.625rem; }
+.ds-control--md .ds-input { font-size: var(--fs-lg); padding: var(--control-pad-y) var(--control-pad-x); }
+.ds-control--lg .ds-input { font-size: var(--fs-xl); padding: 0.75rem 1rem; }
+
+.ds-textarea { padding: var(--control-pad-y) var(--control-pad-x); font-size: var(--fs-lg); line-height: var(--lh-normal); resize: vertical; }
+
+/* select */
+.ds-control--select { position: relative; }
+.ds-select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2rem; }
+.ds-select__chevron {
+  position: absolute;
+  right: 10px;
+  font-size: 0.7rem;
+  color: var(--color-text-3);
+  pointer-events: none;
+}

@@ -1,0 +1,37 @@
+/* Page shells shared by the deep-work views. */
+
+.dw-app {
+  display: grid;
+  grid-template-columns: 200px 1fr 260px;   /* sidebar · main · right rail */
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+.dw-app--two { grid-template-columns: 200px 1fr; }  /* stats pages: no right rail */
+
+.dw-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* scrolling content area under the header */
+.dw-scroll { flex: 1; overflow-y: auto; padding: 20px 24px 40px; }
+.dw-scroll::-webkit-scrollbar { width: 4px; }
+.dw-scroll::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 2px; }
+
+/* right rail (Dashboard) */
+.dw-right {
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .dw-app, .dw-app--two { grid-template-columns: 1fr; height: auto; overflow: visible; }
+  .dw-sidebar, .dw-right { display: none; }
+}

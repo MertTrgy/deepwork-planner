@@ -1,0 +1,49 @@
+.ds-chart {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  font-family: var(--font-sans);
+}
+.ds-chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.ds-chart__title {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.ds-chart__actions { display: flex; align-items: center; gap: 6px; }
+.ds-chart__body { display: flex; flex-direction: column; }
+.ds-chart__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  font-size: var(--fs-md);
+  color: var(--color-text-4);
+  text-align: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* Shared recharts tooltip — apply className="ds-chart-tooltip" to a custom
+   tooltip, or style the default via these hooks. */
+.ds-chart-tooltip {
+  background: var(--color-text);
+  color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
