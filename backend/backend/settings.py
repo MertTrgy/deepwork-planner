@@ -122,12 +122,23 @@ CORS_ALLOWED_ORIGINS   = [o.strip() for o in _cors.split(',') if o.strip()]
 CORS_ALLOW_CREDENTIALS = True
 
 # AI providers (Phase 3)
-# ANTHROPIC_API_KEY drives the coaching agent (api/ai). It is loaded from the
-# environment / a .env file via python-dotenv (see load_dotenv() above). When it
-# is empty the agent falls back to an offline stub provider so the endpoint still
-# works in local dev without credentials.
-AI_PROVIDER       = os.environ.get('AI_PROVIDER', 'gemini')
+# The coaching agent (api/ai) runs on Anthropic Claude or OpenAI. Keys are loaded
+# from the environment / a .env file via python-dotenv (see load_dotenv() above).
+# AI_PROVIDER picks which family to prefer ('claude' or 'openai'); when the
+# selected provider has no key the agent falls back to the other configured one,
+# and finally to an offline stub provider so the endpoint still works in local
+# dev without credentials.
+AI_PROVIDER       = os.environ.get('AI_PROVIDER', 'claude')
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
 ANTHROPIC_MODEL   = os.environ.get('ANTHROPIC_MODEL', 'claude-3-5-sonnet-latest')
+
+# OpenAI / ChatGPT models — https://platform.openai.com/api-keys
+# NOTE: a ChatGPT Plus/Pro subscription does NOT include API access; the API is
+# billed separately. OPENAI_BASE_URL optionally points at any OpenAI-compatible
+# server (Azure, OpenRouter, LM Studio, Ollama's /v1 shim).
+OPENAI_API_KEY    = os.environ.get('OPENAI_API_KEY', '')
+OPENAI_MODEL      = os.environ.get('OPENAI_MODEL', 'gpt-5.6-terra')
+OPENAI_BASE_URL   = os.environ.get('OPENAI_BASE_URL', '')
+
 GEMINI_API_KEY    = os.environ.get('GEMINI_API_KEY', '')
 OLLAMA_BASE_URL   = os.environ.get('OLLAMA_BASE_URL', 'http://localhost:11434')

@@ -14,10 +14,17 @@ that the agent loop consumes. Two events are emitted:
 ``content`` uses Anthropic's block shape so it can be appended straight back
 into the message history for the next iteration.
 
-AnthropicProvider talks to the real Claude streaming Messages API. FakeProvider
-is a deterministic offline stand-in (used when ANTHROPIC_API_KEY is unset) so the
-endpoint — and the curl SSE test — works without network or credentials, while
-still exercising the full tool loop and staying grounded in real tool results.
+AnthropicProvider talks to the real Claude streaming Messages API.
+OpenAIProvider talks to the OpenAI Chat Completions API (and any
+OpenAI-compatible server via OPENAI_BASE_URL), translating between OpenAI's
+tool-call format and the Anthropic block shape the agent loop expects — so the
+agent loop itself is provider-agnostic. FakeProvider is a deterministic offline
+stand-in (used when no key is configured) so the endpoint — and the curl SSE
+test — works without network or credentials, while still exercising the full
+tool loop and staying grounded in real tool results.
+
+Which provider is used is decided by ``build_provider()``: the AI_PROVIDER
+setting picks the family, and the matching key must be present.
 """
 
 from __future__ import annotations
@@ -28,6 +35,7 @@ from django.conf import settings
 
 
 DEFAULT_MODEL = 'claude-3-5-sonnet-latest'
+DEFAULT_OPENAI_MODEL = 'gpt-5.6-terra'
 MAX_TOKENS = 1024
 
 
@@ -87,6 +95,187 @@ class AnthropicProvider(Provider):
             'output_tokens': getattr(usage, 'output_tokens', 0) or 0,
             'model': self.model,
         }
+
+
+# ── OpenAI (real) ──────────────────────────────────────────────────────────────
+#
+# Chat Completions rather than the Responses API: it is the stable, widely
+# implemented protocol, so the same code also drives Azure OpenAI, OpenRouter,
+# LM Studio and Ollama's /v1 shim by changing OPENAI_BASE_URL.
+#
+# Requires a pay-as-you-go key from platform.openai.com. A ChatGPT Plus/Pro
+# subscription is a separate product and does NOT grant API access.
+
+def _tools_to_openai(tools):
+    """Anthropic tool schemas → OpenAI function-tool schemas."""
+    return [
+        {
+            'type': 'function',
+            'function': {
+                'name': t['name'],
+                'description': t.get('description', ''),
+                'parameters': t.get('input_schema', {'type': 'object', 'properties': {}}),
+            },
+        }
+        for t in (tools or [])
+    ]
+
+
+def _messages_to_openai(messages, system):
+    """
+    Anthropic-shaped history → OpenAI chat messages.
+
+    Anthropic keeps tool results inside a user message's content blocks; OpenAI
+    needs them as separate {"role": "tool", "tool_call_id": ...} messages, and
+    assistant tool requests as a ``tool_calls`` array. This maps between them.
+    """
+    out = [{'role': 'system', 'content': system}]
+
+    for msg in messages:
+        role = msg.get('role')
+        content = msg.get('content')
+
+        if isinstance(content, str):
+            out.append({'role': role, 'content': content})
+            continue
+
+        if not isinstance(content, list):
+            continue
+
+        if role == 'assistant':
+            text_parts, tool_calls = [], []
+            for block in content:
+                if not isinstance(block, dict):
+                    continue
+                if block.get('type') == 'text':
+                    text_parts.append(block.get('text', ''))
+                elif block.get('type') == 'tool_use':
+                    tool_calls.append({
+                        'id': block.get('id'),
+                        'type': 'function',
+                        'function': {
+                            'name': block.get('name'),
+                            'arguments': json.dumps(block.get('input') or {}),
+                        },
+                    })
+            entry = {'role': 'assistant', 'content': ''.join(text_parts) or None}
+            if tool_calls:
+                entry['tool_calls'] = tool_calls
+            out.append(entry)
+            continue
+
+        # user turn: tool_result blocks become individual tool messages
+        text_parts = []
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            if block.get('type') == 'tool_result':
+                raw = block.get('content')
+                out.append({
+                    'role': 'tool',
+                    'tool_call_id': block.get('tool_use_id'),
+                    'content': raw if isinstance(raw, str) else json.dumps(raw, default=str),
+                })
+            elif block.get('type') == 'text':
+                text_parts.append(block.get('text', ''))
+        if text_parts:
+            out.append({'role': 'user', 'content': ''.join(text_parts)})
+
+    return out
+
+
+class OpenAIProvider(Provider):
+    """Streaming OpenAI Chat Completions with tool support."""
+
+    def __init__(self, api_key: str, model: str | None = None,
+                 base_url: str | None = None, max_tokens: int = MAX_TOKENS):
+        if not api_key:
+            raise ValueError("OpenAIProvider requires an API key")
+        self.api_key = api_key
+        self.model = model or getattr(settings, 'OPENAI_MODEL', DEFAULT_OPENAI_MODEL)
+        self.base_url = base_url or getattr(settings, 'OPENAI_BASE_URL', '') or None
+        self.max_tokens = max_tokens
+
+    def _client(self):
+        from openai import OpenAI
+        return OpenAI(api_key=self.api_key, base_url=self.base_url)
+
+    def stream(self, messages, system, tools):
+        kwargs = {
+            'model': self.model,
+            'messages': _messages_to_openai(messages, system),
+            'max_completion_tokens': self.max_tokens,
+            'stream': True,
+            'stream_options': {'include_usage': True},
+        }
+        if tools:
+            kwargs['tools'] = _tools_to_openai(tools)
+
+        text_parts = []
+        calls = {}          # index → {id, name, arguments}
+        finish_reason = None
+        usage = None
+
+        for chunk in self._client().chat.completions.create(**kwargs):
+            if getattr(chunk, 'usage', None):
+                usage = chunk.usage
+            if not chunk.choices:
+                continue
+            choice = chunk.choices[0]
+            delta = choice.delta
+
+            text = getattr(delta, 'content', None)
+            if text:
+                text_parts.append(text)
+                yield {'type': 'text_delta', 'text': text}
+
+            for call in (getattr(delta, 'tool_calls', None) or []):
+                slot = calls.setdefault(call.index, {'id': None, 'name': '', 'arguments': ''})
+                if call.id:
+                    slot['id'] = call.id
+                fn = getattr(call, 'function', None)
+                if fn is not None:
+                    if getattr(fn, 'name', None):
+                        slot['name'] = fn.name
+                    if getattr(fn, 'arguments', None):
+                        slot['arguments'] += fn.arguments
+
+            if choice.finish_reason:
+                finish_reason = choice.finish_reason
+
+        # Rebuild the turn in Anthropic block shape for the agent loop.
+        content = []
+        joined = ''.join(text_parts)
+        if joined:
+            content.append({'type': 'text', 'text': joined})
+        for _, call in sorted(calls.items()):
+            try:
+                parsed = json.loads(call['arguments'] or '{}')
+            except json.JSONDecodeError:
+                parsed = {}
+            content.append({
+                'type': 'tool_use',
+                'id': call['id'] or f"call_{call['name']}",
+                'name': call['name'],
+                'input': parsed,
+            })
+
+        yield {
+            'type': 'message',
+            'message': {
+                'role': 'assistant',
+                'content': content,
+                'stop_reason': 'tool_use' if calls else 'end_turn',
+            },
+        }
+
+        yield {
+            'type': 'usage',
+            'input_tokens': getattr(usage, 'prompt_tokens', 0) or 0,
+            'output_tokens': getattr(usage, 'completion_tokens', 0) or 0,
+            'model': self.model,
+        }
+        _ = finish_reason  # kept for debugging; tool presence decides stop_reason
 
 
 # ── Fake (offline / no key) ────────────────────────────────────────────────────
@@ -186,10 +375,22 @@ def _estimate_tokens(text: str) -> int:
 
 def build_provider() -> Provider:
     """
-    Pick a provider from settings: real Anthropic when ANTHROPIC_API_KEY is set,
-    otherwise the offline FakeProvider so the endpoint always works in dev.
+    Pick a provider from settings.
+
+    AI_PROVIDER selects the family ('claude'/'anthropic' or 'openai'); the
+    matching key must be set. When the selected provider has no key, fall back to
+    the other one if it is configured, and finally to the offline FakeProvider so
+    the endpoint always works in dev without credentials.
     """
-    api_key = getattr(settings, 'ANTHROPIC_API_KEY', '')
-    if api_key:
-        return AnthropicProvider(api_key=api_key)
+    preferred = (getattr(settings, 'AI_PROVIDER', '') or '').lower()
+    anthropic_key = getattr(settings, 'ANTHROPIC_API_KEY', '')
+    openai_key = getattr(settings, 'OPENAI_API_KEY', '')
+
+    order = ['openai', 'anthropic'] if preferred == 'openai' else ['anthropic', 'openai']
+    for family in order:
+        if family == 'anthropic' and anthropic_key:
+            return AnthropicProvider(api_key=anthropic_key)
+        if family == 'openai' and openai_key:
+            return OpenAIProvider(api_key=openai_key)
+
     return FakeProvider()
